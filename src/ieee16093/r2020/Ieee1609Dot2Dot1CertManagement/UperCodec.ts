@@ -4,6 +4,20 @@
  * Beware manual edits might be overwritten in future releases.
  * asn1jvm v2.0.0
  *
+ *------------------------------------------------------------------------------
+ * Copyright 2026 Neaera Consulting LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License.  You may obtain a copy
+ * of the License at
+ *
+ *   http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
  *============================================================================*/
 
 import { BigBounds, BitBuffer, Bounds, UperRuntime, present } from "../../../../../asn1ts-runtime/src/index.ts";
@@ -310,7 +324,7 @@ export function decodeFullIeeeTbsCtl(bits: BitBuffer): $.FullIeeeTbsCtl {
     const rootCaRemove = decodeFullIeeeTbsCtl_SequenceOfRootCaRemove(bits);
     let quorum: bigint | undefined = undefined;
     if (extensions) {
-        const count = UperRuntime.consumeNormallySmallWholeNumber(bits) + 1;
+        const count = UperRuntime.consumeNormallySmallLength(bits);
         const bitmap = bits.consume(count);
         if (0 < count && bitmap.get(0)) {
             const content = UperRuntime.consumeOpenType(bits);
@@ -344,7 +358,7 @@ export function encodeFullIeeeTbsCtl(bits: BitBuffer, value: $.FullIeeeTbsCtl): 
     encodeFullIeeeTbsCtl_SequenceOfRootCaApprove(bits, rootCaApprove);
     encodeFullIeeeTbsCtl_SequenceOfRootCaRemove(bits, rootCaRemove);
     if (quorumPresent) {
-        UperRuntime.appendNormallySmallWholeNumber(bits, 0);
+        UperRuntime.appendNormallySmallLength(bits, 1);
         bits.append((quorumPresent ? 1 : 0), 1);
         if (quorumPresent) {
             const content = new BitBuffer();

@@ -4,6 +4,20 @@
  * Beware manual edits might be overwritten in future releases.
  * asn1jvm v2.0.0
  *
+ *------------------------------------------------------------------------------
+ * Copyright 2026 Neaera Consulting LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License.  You may obtain a copy
+ * of the License at
+ *
+ *   http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
  *============================================================================*/
 
 import { BitBuffer, Bounds, UperRuntime, present } from "../../../../../asn1ts-runtime/src/index.ts";
@@ -96,7 +110,7 @@ export function decodeSLPreconfigGeneralR12(bits: BitBuffer): $.SLPreconfigGener
     const reservedR12 = UperRuntime.consumeBits(bits, (bits.consumeLong(0) + 19));
     let additionalSpectrumEmissionV1440: $EUTRA_RRC_Definitions.AdditionalSpectrumEmissionV10l0 | undefined = undefined;
     if (extensions) {
-        const count = UperRuntime.consumeNormallySmallWholeNumber(bits) + 1;
+        const count = UperRuntime.consumeNormallySmallLength(bits);
         const bitmap = bits.consume(count);
         if (0 < count && bitmap.get(0)) {
             const content = UperRuntime.consumeOpenType(bits);
@@ -132,7 +146,7 @@ export function encodeSLPreconfigGeneralR12(bits: BitBuffer, value: $.SLPreconfi
     $EUTRA_RRC_Definitions_UperCodec.encodeTDDConfigSLR12(bits, tddConfigSLR12);
     UperRuntime.appendBitString(bits, reservedR12, BOUNDS_4, false);
     if (additionalSpectrumEmissionV1440Present) {
-        UperRuntime.appendNormallySmallWholeNumber(bits, 0);
+        UperRuntime.appendNormallySmallLength(bits, 1);
         bits.append((additionalSpectrumEmissionV1440Present ? 1 : 0), 1);
         if (additionalSpectrumEmissionV1440Present) {
             const content = new BitBuffer();
@@ -207,7 +221,7 @@ export function decodeSLV2XPreconfigurationR14(bits: BitBuffer): $.SLV2XPreconfi
     let v2xTxProfileListR15: $.SLV2XTxProfileListR15 | undefined = undefined;
     let anchorCarrierFreqListNRR16: $EUTRA_RRC_Definitions.SLNRAnchorCarrierFreqListR16 | undefined = undefined;
     if (extensions) {
-        const count = UperRuntime.consumeNormallySmallWholeNumber(bits) + 1;
+        const count = UperRuntime.consumeNormallySmallLength(bits);
         const bitmap = bits.consume(count);
         if (0 < count && bitmap.get(0)) {
             const content = UperRuntime.consumeOpenType(bits);
@@ -273,7 +287,7 @@ export function encodeSLV2XPreconfigurationR14(bits: BitBuffer, value: $.SLV2XPr
     }
     if (v2xPacketDuplicationConfigR15Present || syncFreqListR15Present || slssTxMultiFreqR15Present ||
             v2xTxProfileListR15Present || anchorCarrierFreqListNRR16Present) {
-        UperRuntime.appendNormallySmallWholeNumber(bits, 1);
+        UperRuntime.appendNormallySmallLength(bits, 2);
         bits.append((v2xPacketDuplicationConfigR15Present || syncFreqListR15Present || slssTxMultiFreqR15Present ||
                 v2xTxProfileListR15Present ? 1 : 0), 1);
         bits.append((anchorCarrierFreqListNRR16Present ? 1 : 0), 1);
@@ -419,7 +433,7 @@ export function decodeSLV2XPreconfigFreqInfoR14(bits: BitBuffer): $.SLV2XPreconf
     }
     let v2xFreqSelectionConfigListR15: $EUTRA_RRC_Definitions.SLV2XFreqSelectionConfigListR15 | undefined = undefined;
     if (extensions) {
-        const count = UperRuntime.consumeNormallySmallWholeNumber(bits) + 1;
+        const count = UperRuntime.consumeNormallySmallLength(bits);
         const bitmap = bits.consume(count);
         if (0 < count && bitmap.get(0)) {
             const content = UperRuntime.consumeOpenType(bits);
@@ -484,7 +498,7 @@ export function encodeSLV2XPreconfigFreqInfoR14(bits: BitBuffer, value: $.SLV2XP
         UperRuntime.appendInteger(bits, offsetDFNR14, BOUNDS_8, "SLV2XPreconfigFreqInfoR14.IntegerOffsetDFNR14");
     }
     if (v2xFreqSelectionConfigListR15Present) {
-        UperRuntime.appendNormallySmallWholeNumber(bits, 0);
+        UperRuntime.appendNormallySmallLength(bits, 1);
         bits.append((v2xFreqSelectionConfigListR15Present ? 1 : 0), 1);
         if (v2xFreqSelectionConfigListR15Present) {
             const content = new BitBuffer();
@@ -589,7 +603,7 @@ export function decodeSLV2XPreconfigCommPoolR14(bits: BitBuffer): $.SLV2XPreconf
     let slMinT2ValueListR15: $EUTRA_RRC_Definitions.SLMinT2ValueListR15 | undefined = undefined;
     let cbrPsschTxConfigListV1530: $.SLCBRPPPPTxPreconfigListV1530 | undefined = undefined;
     if (extensions) {
-        const count = UperRuntime.consumeNormallySmallWholeNumber(bits) + 1;
+        const count = UperRuntime.consumeNormallySmallLength(bits);
         const bitmap = bits.consume(count);
         if (0 < count && bitmap.get(0)) {
             const content = UperRuntime.consumeOpenType(bits);
@@ -684,7 +698,7 @@ export function encodeSLV2XPreconfigCommPoolR14(bits: BitBuffer, value: $.SLV2XP
                 restrictResourceReservationPeriodR14);
     }
     if (slMinT2ValueListR15Present || cbrPsschTxConfigListV1530Present) {
-        UperRuntime.appendNormallySmallWholeNumber(bits, 0);
+        UperRuntime.appendNormallySmallLength(bits, 1);
         bits.append((slMinT2ValueListR15Present || cbrPsschTxConfigListV1530Present ? 1 : 0), 1);
         if (slMinT2ValueListR15Present || cbrPsschTxConfigListV1530Present) {
             const content = new BitBuffer();
@@ -737,7 +751,7 @@ export function decodeSLPreconfigV2XSyncR14(bits: BitBuffer): $.SLPreconfigV2XSy
             bits.consumeLong(3), "SLPreconfigV2XSyncR14.EnumeratedSyncRefDiffHystR14");
     let slssTxDisabledR15: $.SLPreconfigV2XSyncR14_EnumeratedSlssTxDisabledR15 | undefined = undefined;
     if (extensions) {
-        const count = UperRuntime.consumeNormallySmallWholeNumber(bits) + 1;
+        const count = UperRuntime.consumeNormallySmallLength(bits);
         const bitmap = bits.consume(count);
         if (0 < count && bitmap.get(0)) {
             const content = UperRuntime.consumeOpenType(bits);
@@ -778,7 +792,7 @@ export function encodeSLPreconfigV2XSyncR14(bits: BitBuffer, value: $.SLPreconfi
     bits.append(SLPreconfigV2XSyncR14_EnumeratedSyncRefMinHystR14_NUMBERS[syncRefMinHystR14], 3);
     bits.append(SLPreconfigV2XSyncR14_EnumeratedSyncRefDiffHystR14_NUMBERS[syncRefDiffHystR14], 3);
     if (slssTxDisabledR15Present) {
-        UperRuntime.appendNormallySmallWholeNumber(bits, 0);
+        UperRuntime.appendNormallySmallLength(bits, 1);
         bits.append((slssTxDisabledR15Present ? 1 : 0), 1);
         if (slssTxDisabledR15Present) {
             const content = new BitBuffer();

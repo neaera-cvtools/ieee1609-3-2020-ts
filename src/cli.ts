@@ -6,8 +6,8 @@ import { decode, encode, types } from "./ieee16093/r2020/bridge.ts";
 
 const USAGE = `Usage:
   types                             the names of the types, Module.Type
-  decode TYPE ENCODING HEX          hex to JER; ENCODING is uper or oer
-  encode TYPE ENCODING JSON|@FILE   JER to hex`;
+  decode TYPE uper|oer HEX|@FILE    UPER or OER in hex to JER
+  encode TYPE uper|oer JSON|@FILE   JER to UPER or OER in hex`;
 
 // An argument, or the text of the file it names after an @
 function text(argument: string): string {

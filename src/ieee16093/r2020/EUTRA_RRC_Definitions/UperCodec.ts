@@ -4,6 +4,20 @@
  * Beware manual edits might be overwritten in future releases.
  * asn1jvm v2.0.0
  *
+ *------------------------------------------------------------------------------
+ * Copyright 2026 Neaera Consulting LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License.  You may obtain a copy
+ * of the License at
+ *
+ *   http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
  *============================================================================*/
 
 import { BitBuffer, Bounds, UperRuntime, present } from "../../../../../asn1ts-runtime/src/index.ts";
@@ -580,7 +594,7 @@ export function decodeSLPSSCHTxConfigR14(bits: BitBuffer): $.SLPSSCHTxConfigR14 
     let parametersAboveThresV1530: $.SLPSSCHTxParametersV1530 | undefined = undefined;
     let parametersBelowThresV1530: $.SLPSSCHTxParametersV1530 | undefined = undefined;
     if (extensions) {
-        const count = UperRuntime.consumeNormallySmallWholeNumber(bits) + 1;
+        const count = UperRuntime.consumeNormallySmallLength(bits);
         const bitmap = bits.consume(count);
         if (0 < count && bitmap.get(0)) {
             const content = UperRuntime.consumeOpenType(bits);
@@ -619,7 +633,7 @@ export function encodeSLPSSCHTxConfigR14(bits: BitBuffer, value: $.SLPSSCHTxConf
     encodeSLPSSCHTxParametersR14(bits, parametersAboveThresR14);
     encodeSLPSSCHTxParametersR14(bits, parametersBelowThresR14);
     if (parametersAboveThresV1530Present || parametersBelowThresV1530Present) {
-        UperRuntime.appendNormallySmallWholeNumber(bits, 0);
+        UperRuntime.appendNormallySmallLength(bits, 1);
         bits.append((parametersAboveThresV1530Present || parametersBelowThresV1530Present ? 1 : 0), 1);
         if (parametersAboveThresV1530Present || parametersBelowThresV1530Present) {
             const content = new BitBuffer();

@@ -4,6 +4,20 @@
  * Beware manual edits might be overwritten in future releases.
  * asn1jvm v2.0.0
  *
+ *------------------------------------------------------------------------------
+ * Copyright 2026 Neaera Consulting LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License.  You may obtain a copy
+ * of the License at
+ *
+ *   http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
  *============================================================================*/
 
 import { BigBounds, BitBuffer, BitString, Bounds, UperRuntime, present, same } from "../../../../../asn1ts-runtime/src/index.ts";
@@ -323,7 +337,7 @@ export function decodeHeaderInfo(bits: BitBuffer): $.HeaderInfo {
     let inlineP2pcdRequest: $IEEE1609dot2BaseTypes.SequenceOfHashedId3 | undefined = undefined;
     let requestedCertificate: $.Certificate | undefined = undefined;
     if (extensions) {
-        const count = UperRuntime.consumeNormallySmallWholeNumber(bits) + 1;
+        const count = UperRuntime.consumeNormallySmallLength(bits);
         const bitmap = bits.consume(count);
         if (0 < count && bitmap.get(0)) {
             const content = UperRuntime.consumeOpenType(bits);
@@ -386,7 +400,7 @@ export function encodeHeaderInfo(bits: BitBuffer, value: $.HeaderInfo): void {
         $IEEE1609dot2BaseTypes_UperCodec.encodeEncryptionKey(bits, encryptionKey);
     }
     if (inlineP2pcdRequestPresent || requestedCertificatePresent) {
-        UperRuntime.appendNormallySmallWholeNumber(bits, 1);
+        UperRuntime.appendNormallySmallLength(bits, 2);
         bits.append((inlineP2pcdRequestPresent ? 1 : 0), 1);
         bits.append((requestedCertificatePresent ? 1 : 0), 1);
         if (inlineP2pcdRequestPresent) {

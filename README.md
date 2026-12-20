@@ -30,7 +30,27 @@ $ npm run --silent codec -- decode Ieee1609Dot3Wsm.ShortMsgNpdu uper 03007f13038
 {"ok":true,"value":"{\"subtype\":{\"nullNetworking\":{\"version\":3}},\"transport\":{\"bcMode\":{\"addrInfo\":{\"content\":127}}},\"body\":\"038010D7F26A6723EFA682DFCFB18ACFBE06CF\"}","violations":[]}
 ```
 
-`types` lists the type names.  `encode TYPE ENCODING JSON` does the opposite of `decode`.
+`types` lists the type names.  `encode TYPE ENCODING JSON` does the opposite of `decode`.  The encoding is `uper` or `oer`.
+
+In TypeScript, each module has its types in `index.ts`, and the codecs and checks of a type have its name:
+
+```ts
+import { Jer, Uper, checkConstraints } from "../asn1ts-runtime/src/index.ts";
+import * as Checks from "./src/ieee16093/r2020/Ieee1609Dot3Wsm/Checks.ts";
+import * as JerCodec from "./src/ieee16093/r2020/Ieee1609Dot3Wsm/JerCodec.ts";
+import * as UperCodec from "./src/ieee16093/r2020/Ieee1609Dot3Wsm/UperCodec.ts";
+
+const message = Uper.decodeHex(UperCodec.ShortMsgNpdu, "030020050380020A0B");
+if (message.transport.kind === "bcMode") {
+  console.log(message.transport.value.addrInfo);                    // { kind: 'content', value: 32 }, the PSID
+}
+console.log(message.body);                                          // the octets of the message
+console.log(Jer.encode(JerCodec.ShortMsgNpdu, message));            // {"subtype":{"nullNetworking":{"version":3}},...
+console.log(Uper.encodeHex(UperCodec.ShortMsgNpdu, message));
+console.log(checkConstraints(Checks.ShortMsgNpdu, message));        // [], or a description of each violation
+```
+
+## Build and test
 
 ```
 npm install --no-package-lock
@@ -40,6 +60,14 @@ npm run build
 ```
 
 `build` makes `dist`, with the runtime in it.  `npm pack` makes `dist` into a package.
+
+The tests need nothing from outside the project but the runtime:
+
+- `values.test.ts` reads and writes 2,167 values of 392 types in UPER, and 2,169 of 393 types in OER, with their JER, and
+  checks their constraints.
+- `types.test.ts` uses the types and codecs as above, and `cli.test.ts` the command line.
+
+The values are made up, and most of what is in them is random.
 
 ## License
 
