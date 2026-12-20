@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// The codec from the command line, with the functions of the bridge: values are JER text and hex, and each
-// command prints a JSON object, {"ok":true,"value":...} or {"ok":false,"error":...}.
+// Command line tool: lists the type names, or converts one value between JER and UPER or OER in hex.  Run it with
+// no arguments to see the usage.  It prints one JSON object, {"ok":true,"value":...} or
+// {"ok":false,"error":...}, and exits with 1 on an error or 2 on bad arguments.
 import { readFileSync } from "node:fs";
 import { decode, encode, types } from "./ieee16093/r2020/bridge.ts";
 
@@ -9,7 +10,7 @@ const USAGE = `Usage:
   decode TYPE uper|oer HEX|@FILE    UPER or OER in hex to JER
   encode TYPE uper|oer JSON|@FILE   JER to UPER or OER in hex`;
 
-// An argument, or the text of the file it names after an @
+// Returns the argument itself, or, if it starts with @, the contents of the file it names (@message.json)
 function text(argument: string): string {
   return argument.startsWith("@") ? readFileSync(argument.slice(1), "utf8") : argument;
 }

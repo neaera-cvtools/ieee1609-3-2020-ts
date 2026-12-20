@@ -1,4 +1,5 @@
-// The types and codecs themselves, without the bridge
+// Tests the generated TypeScript types and codecs directly, without bridge.ts.  It encodes a short message and a
+// service advertisement as UPER and JER, decodes them again, and checks their constraints.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Jer, Uper, checkConstraints } from "../../asn1ts-runtime/src/index.ts";
@@ -11,7 +12,7 @@ import type { ShortMsgNpdu } from "../src/ieee16093/r2020/Ieee1609Dot3Wsm/index.
 import * as WsmJer from "../src/ieee16093/r2020/Ieee1609Dot3Wsm/JerCodec.ts";
 import * as WsmUper from "../src/ieee16093/r2020/Ieee1609Dot3Wsm/UperCodec.ts";
 
-// Version 3, PSID 0x20, and a body of 5 octets
+// A WAVE Short Message (WSM): version 3, PSID 0x20, and a body of 5 octets.  WSM_HEX is its UPER.
 const WSM: ShortMsgNpdu = {
   subtype: { kind: "nullNetworking", value: { version: 3 } },
   transport: { kind: "bcMode", value: { addrInfo: { kind: "content", value: 32 } } },
@@ -19,6 +20,7 @@ const WSM: ShortMsgNpdu = {
 };
 const WSM_HEX = "030020050380020A0B";
 
+// A WAVE Service Advertisement (WSA) with two extensions, a repeat rate and an advertiser identifier
 const WSA: SrvAdvMsg = {
   version: 3,
   body: {
