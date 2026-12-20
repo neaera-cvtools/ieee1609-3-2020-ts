@@ -1,7 +1,7 @@
 # ieee1609-3-2020-ts
 
 The types and codecs of IEEE 1609.3-2020, in TypeScript.  asn1jvm, [Neaera Consulting](https://neaeraconsulting.com)'s in-house
-ASN.1 compiler, generated them from the standard's ASN.1.  [`pcap-decoders`](https://github.com/iyourshaw/pcap-decoders) uses them
+ASN.1 compiler, generated them from the standard's ASN.1.  [`pcap-decoders`](https://github.com/neaera-cvtools/pcap-decoders) uses them
 to decode WSM headers and WAVE Service Advertisements.
 
 ## What's in it
@@ -18,7 +18,7 @@ ETSI and 3GPP modules that they need.  Each folder has a file for each type, and
 
 `bridge.ts` reaches any type by name, with values as JER text and hex.  `src/cli.ts` runs it from the command line.
 
-The codecs need [`asn1ts-runtime`](https://github.com/iyourshaw/asn1ts-runtime).  They import it by a relative path, so clone it
+The codecs need [`asn1ts-runtime`](https://github.com/neaera-asn1-compiler/asn1ts-runtime).  They import it by a relative path, so clone it
 into a folder named `asn1ts-runtime`, next to this one.
 
 ## Use
