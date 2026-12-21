@@ -11,7 +11,7 @@ It handles three encodings:
 
 - **UPER** (Unaligned Packed Encoding Rules), the compact binary encoding that WSM headers and WSAs are sent in.
 - **OER** (Octet Encoding Rules), another binary encoding.
-- **JER** (JSON Encoding Rules), the same values as JSON.
+- **JER** (JSON Encoding Rules)
 
 ## What's in it
 
